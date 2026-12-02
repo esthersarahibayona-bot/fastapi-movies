@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Películas — FastAPI + JWT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Catálogo de Películas</h1>
+        <p class="subtitle">Cliente Web conectado a FastAPI · JWT · SQLAlchemy ORM</p>
+      </div>
+      <div class="api-config">
+        <label for="apiUrlInput">URL de la API:</label>
+        <input type="url" id="apiUrlInput" placeholder="https://tu-api.onrender.com" />
+        <button id="saveApiBtn" class="btn btn-secondary btn-sm">Guardar URL</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner hidden"></div>
+
+    <!-- Sección de Autenticación -->
+    <section class="card" id="authCard">
+      <div class="card-header">
+        <h2>1. Autenticación (JWT)</h2>
+        <span id="authBadge" class="badge badge-offline">No autenticado</span>
+      </div>
+
+      <form id="loginForm" class="form-inline">
+        <div class="field">
+          <label for="emailInput">Correo electrónico</label>
+          <input type="email" id="emailInput" value="esther@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="passwordInput">Contraseña</label>
+          <input type="password" id="passwordInput" value="123" required />
+        </div>
+        <div class="field-btn">
+          <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+        </div>
+      </form>
+
+      <div id="sessionInfo" class="session-info hidden">
+        <div class="token-box">
+          <strong>Token JWT activo:</strong>
+          <code id="tokenPreview"></code>
+        </div>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- Sección CRUD (visible al iniciar sesión) -->
+    <section id="crudSection" class="hidden">
+      <!-- Formulario Crear / Editar -->
+      <div class="card">
+        <div class="card-header">
+          <h2 id="formTitle">2. Agregar nueva película</h2>
+          <button id="cancelEditBtn" class="btn btn-secondary btn-sm hidden">Cancelar edición</button>
+        </div>
+
+        <form id="movieForm" class="grid-form">
+          <input type="hidden" id="movieIdInput" />
+
+          <div class="field">
+            <label for="titleInput">Título</label>
+            <input type="text" id="titleInput" minlength="3" placeholder="Ej. Interestelar" required />
+          </div>
+
+          <div class="field">
+            <label for="categoryInput">Categoría</label>
+            <input type="text" id="categoryInput" minlength="3" maxlength="30" placeholder="Ej. Ciencia ficcion" required />
+          </div>
+
+          <div class="field">
+            <label for="yearInput">Año</label>
+            <input type="number" id="yearInput" value="2024" min="1888" max="2100" required />
+          </div>
+
+          <div class="field">
+            <label for="ratingInput">Calificación</label>
+            <input type="number" id="ratingInput" step="0.1" min="0" max="10" value="8.5" required />
+          </div>
+
+          <div class="field field-full">
+            <label for="overviewInput">Sinopsis / Descripción</label>
+            <input type="text" id="overviewInput" placeholder="Breve descripción de la película" required />
+          </div>
+
+          <div class="field-full actions-right">
+            <button type="submit" id="submitMovieBtn" class="btn btn-primary">Guardar película</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Consultas y Tabla -->
+      <div class="card">
+        <div class="card-header">
+          <h2>3. Películas en Base de Datos</h2>
+          <button id="refreshBtn" class="btn btn-secondary btn-sm">Ver todas (GET /movies)</button>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filter-group">
+            <input type="number" id="searchIdInput" min="1" placeholder="Buscar por ID..." />
+            <button id="searchByIdBtn" class="btn btn-secondary btn-sm">Buscar ID</button>
+          </div>
+          <div class="filter-group">
+            <input type="text" id="searchCatInput" placeholder="Filtrar por categoría..." />
+            <button id="searchByCatBtn" class="btn btn-secondary btn-sm">Filtrar Categoría</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Año</th>
+                <th>Rating</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="moviesTableBody">
+              <tr>
+                <td colspan="7" class="empty-row">Inicia sesión para cargar las películas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
