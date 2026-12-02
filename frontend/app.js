@@ -1,5 +1,5 @@
-// Cambia esta URL por la URL que te dé Render/Railway cuando despliegues la API:
-const DEFAULT_API_URL = "http://127.0.0.1:4000";
+// URL de la API desplegada en Render:
+const DEFAULT_API_URL = "https://fastapi-movies-jgsg.onrender.com";
 
 let apiUrl = localStorage.getItem("apiUrl") || DEFAULT_API_URL;
 let jwtToken = localStorage.getItem("jwtToken") || "";
