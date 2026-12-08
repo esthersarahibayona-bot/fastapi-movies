@@ -1,11 +1,9 @@
-// URL de la API desplegada en Render:
-const DEFAULT_API_URL = "https://fastapi-movies-jgsg.onrender.com";
+// Conectado directamente a la API desplegada en Render (BD en la nube):
+const apiUrl = "https://fastapi-movies-jgsg.onrender.com";
+localStorage.removeItem("apiUrl");
 
-let apiUrl = localStorage.getItem("apiUrl") || DEFAULT_API_URL;
 let jwtToken = localStorage.getItem("jwtToken") || "";
 
-const apiUrlInput = document.getElementById("apiUrlInput");
-const saveApiBtn = document.getElementById("saveApiBtn");
 const statusBanner = document.getElementById("statusBanner");
 
 const authBadge = document.getElementById("authBadge");
@@ -35,8 +33,6 @@ const searchCatInput = document.getElementById("searchCatInput");
 const searchByCatBtn = document.getElementById("searchByCatBtn");
 const moviesTableBody = document.getElementById("moviesTableBody");
 
-apiUrlInput.value = apiUrl;
-
 function showStatus(message, isError = false) {
   statusBanner.textContent = message;
   statusBanner.className = `status-banner ${isError ? "status-error" : "status-success"}`;
@@ -58,21 +54,6 @@ function updateAuthUI() {
     crudSection.classList.add("hidden");
   }
 }
-
-saveApiBtn.addEventListener("click", () => {
-  const cleanUrl = apiUrlInput.value.trim().replace(/\/+$/, "");
-  if (!cleanUrl) {
-    showStatus("Ingresa una URL válida para la API.", true);
-    return;
-  }
-  apiUrl = cleanUrl;
-  apiUrlInput.value = apiUrl;
-  localStorage.setItem("apiUrl", apiUrl);
-  showStatus(`URL de la API actualizada a: ${apiUrl}`);
-  if (jwtToken) {
-    loadMovies();
-  }
-});
 
 // 1. Iniciar sesión (POST /login)
 loginForm.addEventListener("submit", async (e) => {

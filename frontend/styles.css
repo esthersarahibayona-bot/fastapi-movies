@@ -64,19 +64,25 @@ body {
   flex-wrap: wrap;
 }
 
-.api-config label {
+.api-label {
   font-size: 0.85rem;
   color: #cbd5e1;
 }
 
-.api-config input {
-  padding: 6px 10px;
+.api-link {
+  padding: 6px 12px;
   border-radius: 6px;
-  border: 1px solid #475569;
+  border: 1px solid #10b981;
   background: #1e293b;
-  color: #ffffff;
-  width: 245px;
-  font-size: 0.88rem;
+  color: #6ee7b7;
+  font-size: 0.86rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.api-link:hover {
+  background: #0f172a;
+  text-decoration: underline;
 }
 
 .card {
